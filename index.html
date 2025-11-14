@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciudad Virtual - Beta 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🌆 Ciudad Virtual - Beta 2</h1>
+
+  <!-- MENÚ DE SECCIONES -->
+  <div class="game-menu">
+    <button id="menu-street">🛣 Calle</button>
+    <button id="menu-pet">🐾 Mascota</button>
+    <button id="menu-shop">🛒 Tienda</button>
+    <button id="menu-ranking">🏆 Ranking</button>
+  </div>
+
+  <!-- =========================
+       SECCIÓN CALLES (INICIO)
+       Debe mostrar SOLO las dos calles al entrar
+       ========================= -->
+  <div id="streets-container">
+    <!-- CALLE 1 -->
+    <div class="street-card" id="section-street-1">
+      <h2>Calles disponibles</h2>
+
+      <div class="street-item" data-name="Mariscal Sucre">
+        <h3>Mariscal Sucre <span id="status-badge-1">🟡 En progreso</span></h3>
+
+        <img id="street-image-1"
+             src="https://spufzrjjwukgjflfmwgc.supabase.co/storage/v1/object/public/9%20de%20octubre-/mariscal_sucre_dirty.png"
+             alt="Mariscal Sucre" class="street-image" />
+
+        <p id="street-progress-label-1">0 / 10000 monedas</p>
+
+        <div class="progress-bar">
+          <div id="progress-fill-1" class="progress-fill"></div>
+        </div>
+
+        <p id="progress-text-1">Cargando...</p>
+        <p>Monedas disponibles: <span id="user-balance-1">Cargando...</span></p>
+
+        <button id="donate-btn-1" class="donate-btn" data-street="Mariscal Sucre">Aportar 500 monedas</button>
+      </div>
+    </div>
+
+    <!-- separación -->
+    <div style="height: 24px;"></div>
+
+    <!-- CALLE 2 -->
+    <div class="street-card" id="section-street-2">
+      <h2>Calles disponibles</h2>
+
+      <div class="street-item" data-name="9 de Octubre">
+        <h3>9 de Octubre <span id="status-badge-2">🟡 En progreso</span></h3>
+
+        <img id="street-image-2"
+             src="https://spufzrjjwukgjflfmwgc.supabase.co/storage/v1/object/public/9%20de%20octubre-/9_de_octubre_dirty.png"
+             alt="9 de Octubre" class="street-image" />
+
+        <p id="street-progress-label-2">0 / 10000 monedas</p>
+
+        <div class="progress-bar">
+          <div id="progress-fill-2" class="progress-fill"></div>
+        </div>
+
+        <p id="progress-text-2">Cargando...</p>
+        <p>Monedas disponibles: <span id="user-balance-2">Cargando...</span></p>
+
+        <button id="donate-btn-2" class="donate-btn" data-street="9 de Octubre">Aportar 500 monedas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       SECCIÓN MASCOTA
+       ========================= -->
+  <div class="pet-card hidden" id="section-pet">
+    <h2>🐾 Tu gato virtual</h2>
+    <img id="cat-image" src="https://spufzrjjwukgjflfmwgc.supabase.co/storage/v1/object/public/chailin_images/normal.png" alt="Gatita virtual" width="220" />
+
+    <p>Nombre: <span id="pet-name">Chailin</span></p>
+    <p>Hambre: <span id="pet-hunger">0</span> / 100</p>
+    <p>Felicidad: <span id="pet-happiness">0</span> / 100</p>
+
+    <div class="pet-buttons">
+      <button id="feed-btn">Dar de comer 🍖</button>
+      <button id="play-btn">Jugar 🎾</button>
+    </div>
+
+    <!-- INVENTARIO — debe ir debajo de los botones -->
+    <div id="inventory" class="inventory">
+      <h3>Inventario</h3>
+      <div id="inventory-list">Cargando inventario...</div>
+    </div>
+  </div>
+
+  <!-- =========================
+       SECCIÓN TIENDA
+       ========================= -->
+  <div class="shop-card hidden" id="section-shop">
+    <h2>🛒 Tienda de ítems</h2>
+    <p>Saldo actual: <span id="wallet-balance">0</span> monedas</p>
+
+    <div class="item">
+      <p>🎩 Sombrero elegante - 1000 monedas</p>
+      <button onclick="buyItem('sombrero', 1000)">Comprar</button>
+    </div>
+
+    <div class="item">
+      <p>🎮 Consola retro - 2000 monedas</p>
+      <button onclick="buyItem('consola', 2000)">Comprar</button>
+    </div>
+
+    <div class="item">
+      <p>🍰 Pastel mágico - 500 monedas</p>
+      <button onclick="buyItem('pastel', 500)">Comprar</button>
+    </div>
+  </div>
+
+  <!-- =========================
+       RANKING
+       ========================= -->
+  <div class="ranking-card hidden" id="section-ranking">
+    <h2>🏆 Ranking de Contribuyentes</h2>
+    <ul id="ranking-list">
+      <li>Cargando ranking...</li>
+    </ul>
+    <button id="refresh-ranking">🔄 Actualizar ranking</button>
+  </div>
+
+  <!-- celebraciones / sonido -->
+  <audio id="miau-sound" src="https://files.catbox.moe/mu37l6.mp3" preload="auto"></audio>
+
+  <!-- scripts -->
+  <script src="https://unpkg.com/@supabase/supabase-js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

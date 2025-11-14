@@ -1,0 +1,165 @@
+/* ===== base ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: #f0f4f8;
+  color: #333;
+  padding: 28px;
+  margin: 0;
+}
+
+/* ===== contenedor menú ===== */
+.game-menu {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.game-menu button {
+  background: #007bff;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 2px solid #0056b3;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.15s;
+}
+.game-menu button:hover { background: #0056b3; border-color: #00cfff; }
+.game-menu button.active { background: #ffcc00; color: #333; border-color: #ff9900; }
+
+/* ===== street cards ===== */
+.streets-container { max-width: 960px; margin: auto; }
+.street-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+  padding: 18px;
+  max-width: 720px;
+  margin: 8px auto;
+  text-align: left;
+}
+.street-card h2 { margin: 0 0 10px 0; font-size: 18px; text-align:center; }
+.street-item h3 { margin: 0 0 8px 0; font-size: 16px; display:flex; justify-content:space-between; align-items:center; }
+.street-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display:block;
+}
+
+/* progreso */
+.progress-bar {
+  width: 100%;
+  height: 22px;
+  background: #eee;
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#00c853,#b2ff59);
+  transition: width 0.4s ease;
+  border-radius: 12px;
+}
+
+/* botones */
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover { background: #0056b3; }
+
+/* donate button specific */
+.donate-btn { background: #ff9f1a; }
+.donate-btn:hover { background: #ff7a00; }
+
+/* pet card */
+.pet-card {
+  background: #fff8f0;
+  padding: 18px;
+  margin: 18px auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  max-width: 520px;
+}
+.pet-buttons { margin-top: 8px; display:flex; gap:10px; justify-content:center; }
+#cat-image { transition: transform 0.2s ease; cursor: pointer; border-radius:12px; max-width:260px; }
+
+/* inventory under pet */
+.inventory {
+  margin-top: 12px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  text-align: center;
+}
+.inv-item { padding:6px 4px; font-weight:600; }
+
+/* shop & ranking */
+.shop-card, .ranking-card {
+  background: #f9f9ff;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+  padding: 16px;
+  max-width: 520px;
+  margin: 16px auto;
+}
+
+/* toast / coin */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  opacity: 1;
+  z-index: 9999;
+}
+.coin-float {
+  position: fixed;
+  font-size: 28px;
+  animation: floatUp 1s ease-out;
+  left: calc(50% + 80px);
+  top: calc(50% - 80px);
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-20px); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* confetti simple */
+.confetti {
+  position: fixed;
+  top: 60px;
+  font-size: 28px;
+  z-index: 9998;
+  animation: confettiFall 1.6s ease-out;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) scale(1); opacity:1; }
+  100% { transform: translateY(60px) scale(1.1); opacity:0; }
+}
+
+/* utility */
+.hidden { display: none; }
+
+/* responsive */
+@media (max-width: 600px) {
+  .street-card { padding: 12px; margin: 10px; }
+  .street-image { max-height: 160px; }
+  #cat-image { max-width: 200px; }
+}
